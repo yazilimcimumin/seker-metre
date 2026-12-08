@@ -1,3 +1,14 @@
+/**
+ * Ne Yesem - Kategori Listeleme Ekranı
+ * 
+ * Bu ekran seçilen kategorideki tüm besinleri listeler.
+ * Her besin için şeker oranı, glisemik indeks ve uygunluk durumu gösterilir.
+ * Kullanıcı bir besine tıkladığında detay sayfasına yönlendirilir.
+ * 
+ * @author Ne Yesem Ekibi
+ * @version 1.0.0
+ */
+
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -11,23 +22,41 @@ import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
 import { categories } from '../data/foodData';
 import { getFoodsByCategory } from '../data/storageHelper';
 
+/**
+ * Kategori ekranı bileşeni
+ * Seçilen kategorideki besinleri listeler
+ */
 export default function CategoryScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const { categoryId } = params;
 
+  // Besin listesi state'i
   const [foods, setFoods] = useState([]);
+  
+  // Kategori bilgisi
   const category = categories.find(cat => cat.id === categoryId);
 
+  /**
+   * Sayfa yüklendiğinde besinleri getir
+   */
   useEffect(() => {
     loadFoods();
   }, [categoryId]);
 
+  /**
+   * Kategorideteki besinleri yükle
+   * Hem varsayılan hem de kullanıcının eklediği besinleri getirir
+   */
   const loadFoods = async () => {
     const loadedFoods = await getFoodsByCategory(categoryId);
     setFoods(loadedFoods);
   };
 
+  /**
+   * Durum koduna göre renk döndürür
+   * Yeşil: Çok uygun, Sarı: Sınırlı, Kırmızı: Uygun değil
+   */
   const getStatusColor = (durum) => {
     switch (durum) {
       case 'cok_uygun':
@@ -43,6 +72,10 @@ export default function CategoryScreen() {
     }
   };
 
+  /**
+   * Durum koduna göre emoji/icon döndürür
+   * ✅: Çok uygun, ⚠️: Dikkat, ⛔: Uygun değil
+   */
   const getStatusIcon = (durum) => {
     switch (durum) {
       case 'cok_uygun':

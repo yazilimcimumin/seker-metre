@@ -1,3 +1,17 @@
+/**
+ * Ne Yesem - Besin Detay Ekranı
+ * 
+ * Bu ekran seçilen besinin tüm detaylı bilgilerini gösterir:
+ * - Şeker oranı
+ * - Glisemik indeks ve seviye
+ * - Diyabet uygunluk durumu
+ * - Detaylı açıklama
+ * - Tüketim önerileri
+ * 
+ * @author Ne Yesem Ekibi
+ * @version 1.0.0
+ */
+
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -10,6 +24,10 @@ import {
 import { useLocalSearchParams, Stack } from 'expo-router';
 import { getFoodById } from '../data/storageHelper';
 
+/**
+ * Besin detay ekranı bileşeni
+ * Seçilen besinin tüm bilgilerini gösterir
+ */
 export default function DetailScreen() {
   const params = useLocalSearchParams();
   const { foodId } = params;

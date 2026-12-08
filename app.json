@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Şeker Metre",
-    "slug": "seker-metre",
+    "name": "Ne Yesem",
+    "slug": "ne-yesem",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,14 +16,14 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.sekermetre.app"
+      "bundleIdentifier": "com.neyesem.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#E8F5E9"
       },
-      "package": "com.sekermetre.app",
+      "package": "com.neyesem.app",
       "permissions": []
     },
     "web": {
